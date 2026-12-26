@@ -12,7 +12,7 @@ def extract_postcode(text: str) -> str | None:
 def enrich_listing(listing: dict) -> dict:
     """Add lat/lon and area metadata to a listing dict using postcodes.io.
     Returns enriched copy; original is not modified.
-    Safe to call — returns listing unchanged if no postcode found or API fails."""
+    Safe to call - returns listing unchanged if no postcode found or API fails."""
     enriched = dict(listing)
     if enriched.get('latitude') and enriched.get('longitude'):
         return enriched  # already enriched

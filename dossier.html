@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>UK Area Buyer Dossier — UK Property Suite</title>
+  <title>UK Area Buyer Dossier - UK Property Suite</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./suite-shell.css">
   <style>
@@ -57,7 +57,7 @@
       <div class="card"><div class="kpi-label">Shortlisted Areas</div><div class="kpi-value" id="kpi-areas">0</div></div>
       <div class="card"><div class="kpi-label">Tracked Homes</div><div class="kpi-value" id="kpi-homes">0</div></div>
       <div class="card"><div class="kpi-label">Estimated SDLT</div><div class="kpi-value" id="kpi-sdlt">£0</div></div>
-      <div class="card"><div class="kpi-label">Generated</div><div class="kpi-value" id="kpi-date" style="font-size:16px;">—</div></div>
+      <div class="card"><div class="kpi-label">Generated</div><div class="kpi-value" id="kpi-date" style="font-size:16px;">-</div></div>
     </section>
 
     <section class="card">
@@ -205,11 +205,11 @@
             const vals = [
               pc,
               outcode(pc),
-              c ? fmtInt(c.total_population) : "—",
-              pct ? Number(pct.white || 0).toFixed(1) + "%" : "—",
-              pct ? Number(pct.asian || 0).toFixed(1) + "%" : "—",
-              pct ? Number(pct.black || 0).toFixed(1) + "%" : "—",
-              pct ? (Number(pct.mixed || 0) + Number(pct.other || 0)).toFixed(1) + "%" : "—",
+              c ? fmtInt(c.total_population) : "-",
+              pct ? Number(pct.white || 0).toFixed(1) + "%" : "-",
+              pct ? Number(pct.asian || 0).toFixed(1) + "%" : "-",
+              pct ? Number(pct.black || 0).toFixed(1) + "%" : "-",
+              pct ? (Number(pct.mixed || 0) + Number(pct.other || 0)).toFixed(1) + "%" : "-",
             ];
             vals.forEach((v, i) => {
               const td = document.createElement("td");
@@ -237,7 +237,7 @@
           properties.forEach((prop) => {
             const tr = document.createElement("tr");
             const pVal = Number(prop.price) || 0;
-            [prop.address || prop.title || "Saved Home", prop.postcode || "—", fmtGBP(pVal), fmtGBP(calcSdlt(pVal, buyerType))].forEach((t) => {
+            [prop.address || prop.title || "Saved Home", prop.postcode || "-", fmtGBP(pVal), fmtGBP(calcSdlt(pVal, buyerType))].forEach((t) => {
               const td = document.createElement("td");
               td.textContent = t;
               tr.appendChild(td);

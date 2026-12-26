@@ -172,7 +172,7 @@ def postcode_to_geography(postcode: str) -> dict:
     if not result:
         raise ValueError(f"Postcode not found: {pc}")
     codes = result.get("codes", {}) or {}
-    # admin_district = LTLA code (Exxxxxxxx) — matches ONS TS021 CSV "Lower Tier Local Authorities Code"
+    # admin_district = LTLA code (Exxxxxxxx) - matches ONS TS021 CSV "Lower Tier Local Authorities Code"
     geography_code = codes.get("admin_district") or codes.get("lsoa") or codes.get("msoa")
     if not geography_code:
         raise ValueError(f"No supported geography code available for postcode: {pc}")

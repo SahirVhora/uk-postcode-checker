@@ -7,7 +7,7 @@ def _clamp(x: float, low: float = 0.0, high: float = 10.0) -> float:
 
 def score_community(profile: dict | None, community_weight: float = 1.0) -> float:
     """Community fit score based on personal demographic preference data (ONS 2021 Census).
-    This reflects the user's own stated preference — it is not a ranking or evaluation
+    This reflects the user's own stated preference - it is not a ranking or evaluation
     of any community. The metric and weight are fully configurable in HouseHunterSettings.
     To disable, set community_weight=0 in your config."""
     if not profile:
