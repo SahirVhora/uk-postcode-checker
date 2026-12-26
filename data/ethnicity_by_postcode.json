@@ -1,0 +1,157 @@
+{
+  "source_csv": "house_data/ethnicity_by_postcode.csv",
+  "row_count": 7,
+  "rows": [
+    {
+      "postcode": "B90",
+      "query_postcode": "B90 2JS",
+      "total_population": 216240,
+      "counts": {
+        "white": 183859,
+        "asian": 23845,
+        "black": 3955,
+        "mixed": 1305,
+        "other": 3276
+      },
+      "percentages": {
+        "white": 85.03,
+        "asian": 11.03,
+        "black": 1.83,
+        "mixed": 0.6,
+        "other": 1.51
+      },
+      "geography_code": "E08000029",
+      "geography_name": "",
+      "source": "ONS Census 2021 TS021 via Nomis/ONS API + ONSPD via postcodes.io",
+      "fetched_at_utc": "2026-05-03T19:06:10.637040+00:00"
+    },
+    {
+      "postcode": "B902JS",
+      "query_postcode": "B902JS",
+      "total_population": 216240,
+      "counts": {
+        "white": 183859,
+        "asian": 23845,
+        "black": 3955,
+        "mixed": 1305,
+        "other": 3276
+      },
+      "percentages": {
+        "white": 85.03,
+        "asian": 11.03,
+        "black": 1.83,
+        "mixed": 0.6,
+        "other": 1.51
+      },
+      "geography_code": "E08000029",
+      "geography_name": "",
+      "source": "ONS Census 2021 TS021 (download.ons.gov.uk) via postcodes.io geography lookup",
+      "fetched_at_utc": "2026-05-03T19:08:47.256804+00:00"
+    },
+    {
+      "postcode": "B91",
+      "query_postcode": "B91 1SB",
+      "total_population": 216240,
+      "counts": {
+        "white": 183859,
+        "asian": 23845,
+        "black": 3955,
+        "mixed": 1305,
+        "other": 3276
+      },
+      "percentages": {
+        "white": 85.03,
+        "asian": 11.03,
+        "black": 1.83,
+        "mixed": 0.6,
+        "other": 1.51
+      },
+      "geography_code": "E08000029",
+      "geography_name": "",
+      "source": "ONS Census 2021 TS021 (download.ons.gov.uk) via postcodes.io geography lookup",
+      "fetched_at_utc": "2026-05-03T19:14:29.244847+00:00"
+    },
+    {
+      "postcode": "B92",
+      "total_population": 30110,
+      "counts": {
+        "white": 21490,
+        "asian": 4860,
+        "black": 1720,
+        "mixed": 1140,
+        "other": 900
+      },
+      "percentages": {
+        "white": 71.37,
+        "asian": 16.14,
+        "black": 5.71,
+        "mixed": 3.79,
+        "other": 2.99
+      }
+    },
+    {
+      "postcode": "B93",
+      "query_postcode": "B93 0AA",
+      "total_population": 216240,
+      "counts": {
+        "white": 183859,
+        "asian": 23845,
+        "black": 3955,
+        "mixed": 1305,
+        "other": 3276
+      },
+      "percentages": {
+        "white": 85.03,
+        "asian": 11.03,
+        "black": 1.83,
+        "mixed": 0.6,
+        "other": 1.51
+      },
+      "geography_code": "E08000029",
+      "geography_name": "",
+      "source": "ONS Census 2021 TS021 (download.ons.gov.uk) via postcodes.io geography lookup",
+      "fetched_at_utc": "2026-05-03T19:06:22.921312+00:00"
+    },
+    {
+      "postcode": "B94",
+      "total_population": 15480,
+      "counts": {
+        "white": 13620,
+        "asian": 710,
+        "black": 240,
+        "mixed": 510,
+        "other": 400
+      },
+      "percentages": {
+        "white": 87.98,
+        "asian": 4.59,
+        "black": 1.55,
+        "mixed": 3.29,
+        "other": 2.58
+      }
+    },
+    {
+      "postcode": "SW1A",
+      "query_postcode": "SW1A 1AA",
+      "total_population": 204236,
+      "counts": {
+        "white": 120600,
+        "asian": 34242,
+        "black": 16456,
+        "mixed": 5467,
+        "other": 27471
+      },
+      "percentages": {
+        "white": 59.05,
+        "asian": 16.77,
+        "black": 8.06,
+        "mixed": 2.68,
+        "other": 13.45
+      },
+      "geography_code": "E09000033",
+      "geography_name": "",
+      "source": "ONS Census 2021 TS021 (download.ons.gov.uk) via postcodes.io geography lookup",
+      "fetched_at_utc": "2026-05-03T19:14:26.315067+00:00"
+    }
+  ]
+}
