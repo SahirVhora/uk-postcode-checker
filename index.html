@@ -194,6 +194,9 @@
       .score-parts { margin-left: 0; }
     }
   </style>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="stylesheet" href="./suite-shell.css" />
+  <script src="./suite-shell.js" defer></script>
 </head>
 <body>
 
@@ -206,7 +209,7 @@
 <header>
   <h1>Sahir's UK Postcode Checker</h1>
   <p class="subtitle">Powered by ONS Census 2021 · Police API · OpenStreetMap · open data</p>
-  <p style="margin-bottom:1rem"><a href="compare.html" style="color:#fff">Compare two postcodes →</a></p>
+  <p style="margin-bottom:1rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;"><a href="compare.html" style="color:#fff">Compare two postcodes →</a><a href="shortlist.html" style="color:#fff">Area shortlist →</a><a href="homefinder.html" style="color:#fff">Home Finder &amp; SDLT →</a><a href="ethnicity.html" style="color:#fff">Ethnicity explorer →</a></p>
   <div class="search-row">
     <input id="postcodeInput" type="text" placeholder="e.g. B90 2DH" maxlength="8" aria-label="Enter a UK postcode" aria-describedby="postcode-hint" />
     <p id="postcode-hint" class="error-msg" style="display:none;margin-top:0.5rem;" aria-live="polite"></p>

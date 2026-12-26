@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-ukpc-dark-compat="1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>House Hunter UK</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="./suite-shell.css" />
+    <script src="./suite-shell.js" defer></script>
+    <link rel="stylesheet" href="./ethnicity-assets/styles.css" />
+  </head>
+  <body>
+
+    <main class="shell">
+      <header class="topbar">
+        <h1>Postcode Ethnicity Explorer (UK)</h1>
+        <button id="refreshBtn" type="button">Reload Data</button>
+      </header>
+      <p id="status">Loading...</p>
+
+      <section class="cards">
+        <div class="card">
+          <h2>Search by Postcode</h2>
+          <div class="search-row">
+            <input id="postcodeInput" type="text" placeholder="e.g. B90 or B90 3AA" />
+            <button id="searchBtn" type="button">Search</button>
+          </div>
+          <p class="hint">Enter full postcode or outcode. Example: <code>B90</code>, <code>B91 3RP</code>.</p>
+        </div>
+
+        <div class="card">
+          <h2 id="resultTitle">Results</h2>
+          <p id="resultSummary">No postcode searched yet.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Ethnicity</th>
+                <th>Population</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody id="resultRows"></tbody>
+          </table>
+          <div id="bars" class="bars"></div>
+        </div>
+      </section>
+    </main>
+    <script src="./ethnicity-assets/script.js"></script>
+  </body>
+  </html>

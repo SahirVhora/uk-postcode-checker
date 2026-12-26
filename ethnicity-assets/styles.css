@@ -1,0 +1,148 @@
+:root {
+  --bg: #f5f7fb;
+  --ink: #101828;
+  --panel: #ffffff;
+  --line: #d6dbe7;
+  --accent: #0f766e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #eef4ff, var(--bg));
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.shell {
+  width: min(96vw, 1200px);
+  margin: 20px auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+#status {
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.card h2 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+input {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  width: min(340px, 100%);
+}
+
+.hint {
+  font-size: 0.84rem;
+  color: #4c5d7b;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  font-size: 0.88rem;
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody tr:hover {
+  background: #f2f8ff;
+}
+
+a {
+  color: #0f4a9e;
+}
+
+.bars {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 60px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-track {
+  background: #e7edf9;
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 12px;
+  border-radius: 999px;
+}
+
+.tone-white {
+  background: #4f46e5;
+}
+
+.tone-asian {
+  background: #0ea5e9;
+}
+
+.tone-black {
+  background: #f97316;
+}
+
+.tone-mixed {
+  background: #22c55e;
+}
+
+.tone-other {
+  background: #a855f7;
+}

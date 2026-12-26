@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-ukpc-dark-compat="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>UK Area Buyer Dossier - UK Property Suite</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./suite-shell.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif; background: #f0f2f5; color: #1a1a2e; line-height: 1.45; }
+    main { max-width: 1080px; margin: 20px auto 48px; padding: 0 16px; display: grid; gap: 16px; }
+    .cover { background: #0d1b2a; color: #f4f7fb; border-radius: 14px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .cover h1 { margin: 4px 0 6px; font-size: 26px; }
+    .cover p { margin: 0; color: #b7c8db; }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #f4a261; font-weight: 700; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn { border: 1px solid #cbd5e1; background: #fff; color: #1a1a2e; border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: #e76f51; border-color: #e76f51; color: #fff; }
+    .card { background: #fff; border: 1px solid #d5dde5; border-radius: 12px; padding: 18px 20px; break-inside: avoid; }
+    .card h2 { margin: 0 0 10px; font-size: 17px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #526277; font-weight: 700; }
+    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #d5dde5; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #526277; }
+    .sdlt-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+    .sdlt-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }
+    .sdlt-form input, .sdlt-form select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+    .checklist li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #d5dde5; font-size: 13px; }
+    .muted { font-size: 12px; opacity: 0.78; }
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      main { margin: 0; max-width: none; padding: 0; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover">
+      <div>
+        <div class="eyebrow">UK Property Suite &middot; Printable Brief</div>
+        <h1>UK Area Buyer Dossier</h1>
+        <p id="dossier-subtitle">Consolidated shortlist, ONS Census 2021 demographics, April 2025 SDLT estimate &amp; due-diligence checklist.</p>
+      </div>
+      <div class="toolbar no-print">
+        <button type="button" class="btn btn-primary" id="print-btn">Print / Save as PDF</button>
+        <button type="button" class="btn" id="sample-btn">Load Sample (B90 &amp; B91)</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="card"><div class="kpi-label">Shortlisted Areas</div><div class="kpi-value" id="kpi-areas">0</div></div>
+      <div class="card"><div class="kpi-label">Tracked Homes</div><div class="kpi-value" id="kpi-homes">0</div></div>
+      <div class="card"><div class="kpi-label">Estimated SDLT</div><div class="kpi-value" id="kpi-sdlt">£0</div></div>
+      <div class="card"><div class="kpi-label">Generated</div><div class="kpi-value" id="kpi-date" style="font-size:16px;">-</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Shortlisted Postcodes &amp; Census Demographics</h2>
+      <p class="muted" id="census-status">Loading local ONS Census 2021 snapshot...</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Postcode</th>
+              <th>Outcode</th>
+              <th>Population</th>
+              <th>White</th>
+              <th>Asian</th>
+              <th>Black</th>
+              <th>Mixed / Other</th>
+            </tr>
+          </thead>
+          <tbody id="areas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>April 2025 England &amp; NI SDLT Estimate</h2>
+      <div class="sdlt-form no-print">
+        <label>Target Price (£)<input type="number" id="sdlt-price" value="425000" min="0" step="5000"></label>
+        <label>Buyer Profile
+          <select id="sdlt-type">
+            <option value="mover">Home Mover (Standard)</option>
+            <option value="ftb">First-Time Buyer</option>
+            <option value="additional">Additional Property (+5% surcharge)</option>
+          </select>
+        </label>
+      </div>
+      <div id="sdlt-breakdown"></div>
+      <div id="homes-table-wrap" style="margin-top:14px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Viewing &amp; Due-Diligence Checklist</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" aria-label="Schools check"><span>Catchment schools &amp; latest Ofsted reports verified</span></li>
+        <li><input type="checkbox" aria-label="Flood risk check"><span>Gov.uk flood risk &amp; drainage checks completed</span></li>
+        <li><input type="checkbox" aria-label="EPC check"><span>EPC rating &amp; heating upgrade cost reviewed</span></li>
+        <li><input type="checkbox" aria-label="Broadband check"><span>Gigabit broadband &amp; mobile signal checked indoors</span></li>
+        <li><input type="checkbox" aria-label="Commute check"><span>Peak-hour commute door-to-door timed</span></li>
+        <li><input type="checkbox" aria-label="Tenure check"><span>Tenure, service charge &amp; ground rent confirmed</span></li>
+        <li><input type="checkbox" aria-label="Planning check"><span>Local council planning applications checked</span></li>
+        <li><input type="checkbox" aria-label="Sold prices check"><span>Land Registry comparable sold prices verified</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./suite-shell.js" defer></script>
+  <script>
+    (function () {
+      "use strict";
+      let censusRows = [];
+
+      function fmtGBP(n) {
+        return new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(n || 0);
+      }
+      function fmtInt(n) {
+        return new Intl.NumberFormat("en-GB").format(Number(n || 0));
+      }
+      function outcode(pc) {
+        return String(pc || "").trim().toUpperCase().split(/\s+/)[0];
+      }
+
+      // April 2025 England & NI SDLT rules
+      function calcSdlt(price, buyerType) {
+        let p = Math.max(0, Number(price) || 0);
+        let bands = [
+          [125000, 0.0],
+          [250000, 0.02],
+          [925000, 0.05],
+          [1500000, 0.10],
+          [Infinity, 0.12],
+        ];
+        if (buyerType === "ftb" && p <= 500000) {
+          bands = [
+            [300000, 0.0],
+            [500000, 0.05],
+          ];
+        }
+        let tax = 0;
+        let lower = 0;
+        for (const [upper, rate] of bands) {
+          if (p <= lower) break;
+          const slice = Math.min(p, upper) - lower;
+          tax += slice * rate;
+          lower = upper;
+        }
+        if (buyerType === "additional" && p >= 40000) {
+          tax += p * 0.05;
+        }
+        return Math.round(tax);
+      }
+
+      function findCensus(pc) {
+        const clean = String(pc || "").toUpperCase().replace(/\s+/g, "");
+        const oc = outcode(pc);
+        return (
+          censusRows.find((r) => String(r.postcode || "").toUpperCase().replace(/\s+/g, "") === clean) ||
+          censusRows.find((r) => String(r.postcode || "").toUpperCase() === oc) ||
+          null
+        );
+      }
+
+      function render() {
+        const state = window.ukpcSuite ? window.ukpcSuite.loadState() : { activePostcode: "", saved: [] };
+        const postcodes = [];
+        const seen = new Set();
+        (state.saved || []).forEach((s) => {
+          const pc = String(s.postcode || "").trim().toUpperCase();
+          if (pc && !seen.has(pc)) { seen.add(pc); postcodes.push(pc); }
+        });
+        if (state.activePostcode && !seen.has(state.activePostcode)) {
+          postcodes.unshift(state.activePostcode);
+        }
+
+        let hub = {};
+        try { hub = JSON.parse(localStorage.getItem("uk-home-hub") || "{}"); } catch (e) {}
+        const properties = Array.isArray(hub.properties) ? hub.properties : [];
+
+        document.getElementById("kpi-areas").textContent = String(postcodes.length);
+        document.getElementById("kpi-homes").textContent = String(properties.length);
+        document.getElementById("kpi-date").textContent = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+        const tbody = document.getElementById("areas-tbody");
+        tbody.replaceChildren();
+        if (!postcodes.length) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 7;
+          td.textContent = "No postcodes shortlisted yet. Click 'Load Sample (B90 & B91)' or pin postcodes from any page.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        } else {
+          postcodes.forEach((pc) => {
+            const c = findCensus(pc);
+            const pct = c && c.percentages ? c.percentages : null;
+            const tr = document.createElement("tr");
+            const vals = [
+              pc,
+              outcode(pc),
+              c ? fmtInt(c.total_population) : "-",
+              pct ? Number(pct.white || 0).toFixed(1) + "%" : "-",
+              pct ? Number(pct.asian || 0).toFixed(1) + "%" : "-",
+              pct ? Number(pct.black || 0).toFixed(1) + "%" : "-",
+              pct ? (Number(pct.mixed || 0) + Number(pct.other || 0)).toFixed(1) + "%" : "-",
+            ];
+            vals.forEach((v, i) => {
+              const td = document.createElement("td");
+              td.textContent = v;
+              if (i === 0) td.style.fontWeight = "700";
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+        }
+
+        const price = Number(document.getElementById("sdlt-price").value) || 0;
+        const buyerType = document.getElementById("sdlt-type").value;
+        const tax = calcSdlt(price, buyerType);
+        document.getElementById("kpi-sdlt").textContent = fmtGBP(tax);
+        const bd = document.getElementById("sdlt-breakdown");
+        bd.textContent = `On a ${fmtGBP(price)} purchase, estimated SDLT is ${fmtGBP(tax)} (total purchase + SDLT: ${fmtGBP(price + tax)}). Verify with your conveyancer before exchange.`;
+
+        const hw = document.getElementById("homes-table-wrap");
+        hw.replaceChildren();
+        if (properties.length) {
+          const table = document.createElement("table");
+          table.innerHTML = "<thead><tr><th>Property</th><th>Postcode</th><th>Asking Price</th><th>Est. SDLT</th></tr></thead>";
+          const body = document.createElement("tbody");
+          properties.forEach((prop) => {
+            const tr = document.createElement("tr");
+            const pVal = Number(prop.price) || 0;
+            [prop.address || prop.title || "Saved Home", prop.postcode || "-", fmtGBP(pVal), fmtGBP(calcSdlt(pVal, buyerType))].forEach((t) => {
+              const td = document.createElement("td");
+              td.textContent = t;
+              tr.appendChild(td);
+            });
+            body.appendChild(tr);
+          });
+          table.appendChild(body);
+          hw.appendChild(table);
+        }
+      }
+
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+      document.getElementById("sample-btn").addEventListener("click", () => {
+        if (window.ukpcSuite) {
+          window.ukpcSuite.pinPostcode("B90 2JS");
+          window.ukpcSuite.pinPostcode("B91 3RP");
+        }
+        render();
+      });
+      document.getElementById("sdlt-price").addEventListener("input", render);
+      document.getElementById("sdlt-type").addEventListener("change", render);
+
+      fetch("./data/ethnicity_by_postcode.json")
+        .then((r) => (r.ok ? r.json() : { rows: [] }))
+        .then((data) => {
+          censusRows = Array.isArray(data.rows) ? data.rows : [];
+          document.getElementById("census-status").textContent = `Loaded ${censusRows.length} ONS Census 2021 postcode/outcode records locally.`;
+          render();
+        })
+        .catch(() => {
+          document.getElementById("census-status").textContent = "Local Census snapshot unavailable.";
+          render();
+        });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
