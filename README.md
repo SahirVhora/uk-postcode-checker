@@ -14,6 +14,19 @@ Part of the **[UK Property Toolkit](https://github.com/SahirVhora?tab=repositori
 
 👉 **[Launch UK Postcode Checker](https://sahirvhora.github.io/uk-postcode-checker)**
 
+## Unified UK Property Suite
+
+All 6 pages share a single persistent navigation bar, synced light/dark theme toggle (`suite-shell.css` / `suite-shell.js`), and shared `localStorage` shortlist state (`ukpc-suite-state`):
+
+- `index.html` — Postcode Lookup
+- `compare.html` — Side-by-side two-postcode comparison (auto-fills your top 2 saved areas)
+- `shortlist.html` — Ranked Area Shortlist
+- `homefinder.html` — Home Finder & April 2025 SDLT calculator (auto-fills your active postcode)
+- `ethnicity.html` — Local ONS Census 2021 Ethnicity Explorer (auto-runs active postcode)
+- `dossier.html` — 100% offline Print-to-PDF **UK Area Buyer Dossier** (shortlist + Census + SDLT + due-diligence checklist)
+
+![UK Area Buyer Dossier](docs/screenshots/uk-postcode-dossier.png)
+
 ---
 
 ## Features
