@@ -4,7 +4,7 @@ output="${1:-_site}"
 case "$output" in ""|/|.) echo "Refusing unsafe artifact path: $output" >&2; exit 1 ;; esac
 rm -rf "$output"
 mkdir -p "$output"
-cp index.html compare.html shortlist.html homefinder.html ethnicity.html compare.js favicon.svg preview.svg robots.txt _headers "$output/"
+cp index.html compare.html shortlist.html homefinder.html ethnicity.html dossier.html suite-shell.css suite-shell.js compare.js favicon.svg preview.svg robots.txt _headers "$output/"
 cp -R ethnicity-assets "$output/"
 cp -R data "$output/"
 printf '' > "$output/.nojekyll"

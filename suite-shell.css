@@ -1,0 +1,366 @@
+/* UK Property Suite — Shared Shell, Theme Toggle, Shortlist Tray & Dark Mode.
+ * Follows Modern Web Guidance for dark-mode, 2-state toggle, native <dialog>,
+ * aria-current underline indicators, and print hygiene.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --ukpc-bg-light: #f0f2f5;
+  --ukpc-bg-dark: #0b1220;
+  --ukpc-surface-light: #ffffff;
+  --ukpc-surface-dark: #131c2e;
+  --ukpc-surface-2-light: #e7edf4;
+  --ukpc-surface-2-dark: #1b2740;
+  --ukpc-border-light: #d5dde5;
+  --ukpc-border-dark: #283650;
+  --ukpc-ink-light: #1a1a2e;
+  --ukpc-ink-dark: #e6edf6;
+  --ukpc-muted-light: #4a5568;
+  --ukpc-muted-dark: #9db0c7;
+  --ukpc-accent: #e76f51;
+  --ukpc-bar-bg: #0d1b2a;
+  --ukpc-bar-ink: #f4f7fb;
+  --ukpc-bar-muted: #b7c8db;
+
+  --ukpc-bg: var(--ukpc-bg-light);
+  --ukpc-surface: var(--ukpc-surface-light);
+  --ukpc-surface-2: var(--ukpc-surface-2-light);
+  --ukpc-border: var(--ukpc-border-light);
+  --ukpc-ink: var(--ukpc-ink-light);
+  --ukpc-muted: var(--ukpc-muted-light);
+
+  @media (prefers-color-scheme: dark) {
+    --ukpc-bg: var(--ukpc-bg-dark);
+    --ukpc-surface: var(--ukpc-surface-dark);
+    --ukpc-surface-2: var(--ukpc-surface-2-dark);
+    --ukpc-border: var(--ukpc-border-dark);
+    --ukpc-ink: var(--ukpc-ink-dark);
+    --ukpc-muted: var(--ukpc-muted-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --ukpc-bg: light-dark(var(--ukpc-bg-light), var(--ukpc-bg-dark));
+    --ukpc-surface: light-dark(var(--ukpc-surface-light), var(--ukpc-surface-dark));
+    --ukpc-surface-2: light-dark(var(--ukpc-surface-2-light), var(--ukpc-surface-2-dark));
+    --ukpc-border: light-dark(var(--ukpc-border-light), var(--ukpc-border-dark));
+    --ukpc-ink: light-dark(var(--ukpc-ink-light), var(--ukpc-ink-dark));
+    --ukpc-muted: light-dark(var(--ukpc-muted-light), var(--ukpc-muted-dark));
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* ── Persistent Suite Top Bar ───────────────────────────────────────────── */
+
+.ukpc-suite-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 46px;
+  padding: 6px 14px;
+  background: var(--ukpc-bar-bg);
+  color: var(--ukpc-bar-ink);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.ukpc-suite-bar *,
+.ukpc-dialog * {
+  box-sizing: border-box;
+}
+
+.ukpc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ukpc-brand-dot {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--ukpc-accent);
+  display: inline-block;
+}
+
+.ukpc-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.ukpc-nav a {
+  position: relative;
+  color: var(--ukpc-bar-muted);
+  text-decoration: none;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ukpc-nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ukpc-nav a[aria-current="page"] {
+  color: #fff;
+  font-weight: 700;
+}
+
+.ukpc-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px -2px;
+  border-block-end: 2px solid var(--ukpc-accent);
+}
+
+.ukpc-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ukpc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ukpc-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ukpc-btn-accent {
+  background: var(--ukpc-accent);
+  border-color: var(--ukpc-accent);
+  color: #fff;
+}
+
+.ukpc-btn-accent:hover {
+  filter: brightness(0.93);
+}
+
+.ukpc-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--ukpc-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ukpc-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pure-CSS icon visibility matching dark/light scheme */
+.ukpc-icon-sun { display: none; }
+.ukpc-icon-moon { display: inline-flex; }
+.ukpc-label-light { display: none; }
+.ukpc-label-dark { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ukpc-icon-moon,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ukpc-label-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ukpc-icon-sun,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ukpc-label-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ukpc-icon-moon,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ukpc-label-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ukpc-icon-sun,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ukpc-label-light {
+  display: inline-flex;
+}
+
+/* ── Native Shortlist Tray Dialog ───────────────────────────────────────── */
+
+dialog.ukpc-dialog {
+  padding: 0;
+  border: 1px solid var(--ukpc-border);
+  border-radius: 12px;
+  background: var(--ukpc-surface);
+  color: var(--ukpc-ink);
+  inline-size: min(520px, calc(100dvw - 2rem));
+  max-block-size: min(80dvh, 600px);
+  margin: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+  box-shadow: 0 20px 50px rgba(7, 14, 26, 0.35);
+}
+
+dialog.ukpc-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.ukpc-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ukpc-dialog::backdrop {
+  background: rgba(7, 14, 26, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.ukpc-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-block-end: 1px solid var(--ukpc-border);
+}
+
+.ukpc-dialog-head h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ukpc-dialog-body {
+  padding: 14px 18px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.ukpc-dialog-foot {
+  padding: 12px 18px;
+  border-block-start: 1px solid var(--ukpc-border);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ukpc-tray-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ukpc-border);
+  background: var(--ukpc-bg);
+  flex-wrap: wrap;
+}
+
+.ukpc-tray-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ukpc-pill-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ukpc-border);
+  background: var(--ukpc-surface);
+  color: var(--ukpc-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ukpc-pill-btn:hover {
+  border-color: var(--ukpc-accent);
+  color: var(--ukpc-accent);
+}
+
+/* ── Respectful Dark-Mode Adaptation for Legacy Light Pages ─────────────── */
+
+:root[data-ukpc-dark-compat="1"]:has(> head > meta[name="color-scheme"][content="dark"]) body {
+  background: var(--ukpc-bg) !important;
+  color: var(--ukpc-ink) !important;
+}
+
+:root[data-ukpc-dark-compat="1"]:has(> head > meta[name="color-scheme"][content="dark"]) :is(.card, .profile, .toolbar, .panel) {
+  background: var(--ukpc-surface) !important;
+  color: var(--ukpc-ink) !important;
+  border-color: var(--ukpc-border) !important;
+}
+
+:root[data-ukpc-dark-compat="1"]:has(> head > meta[name="color-scheme"][content="dark"]) :is(input, select, textarea) {
+  background: var(--ukpc-bg);
+  color: var(--ukpc-ink);
+  border-color: var(--ukpc-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-ukpc-dark-compat="1"]:not(:has(> head > meta[name="color-scheme"][content="light"])) body {
+    background: var(--ukpc-bg) !important;
+    color: var(--ukpc-ink) !important;
+  }
+  :root[data-ukpc-dark-compat="1"]:not(:has(> head > meta[name="color-scheme"][content="light"])) :is(.card, .profile, .toolbar, .panel) {
+    background: var(--ukpc-surface) !important;
+    color: var(--ukpc-ink) !important;
+    border-color: var(--ukpc-border) !important;
+  }
+  :root[data-ukpc-dark-compat="1"]:not(:has(> head > meta[name="color-scheme"][content="light"])) :is(input, select, textarea) {
+    background: var(--ukpc-bg);
+    color: var(--ukpc-ink);
+    border-color: var(--ukpc-border);
+  }
+}
+
+@media print {
+  .ukpc-suite-bar,
+  dialog.ukpc-dialog,
+  .no-print {
+    display: none !important;
+  }
+}

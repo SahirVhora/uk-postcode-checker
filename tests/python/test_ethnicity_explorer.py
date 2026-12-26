@@ -24,4 +24,4 @@ def test_homefinder_preserves_sdlt_and_storage_features() -> None:
     html = (ROOT / "homefinder.html").read_text(encoding="utf-8")
     assert "Stamp Duty" in html or "SDLT" in html
     assert "localStorage" in html
-    assert "index.html" in html
+    assert "suite-shell.js" in html
